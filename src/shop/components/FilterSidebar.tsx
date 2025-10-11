@@ -34,7 +34,7 @@ const FilterSidebar = () => {
     { id: "m", label: "m" },
     { id: "l", label: "l" },
     { id: "xl", label: "xl" },
-    { id: "xxl", label: "2xl" },
+    { id: "xxl", label: "xxl" },
   ];
 
   return (

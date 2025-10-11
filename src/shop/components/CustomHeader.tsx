@@ -5,11 +5,13 @@ import { useRef, type KeyboardEvent } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { cn } from "@/lib/utils";
 import { CustomLogo } from "@/components/custom/CustomLogo";
+import { useAuthStore } from "@/auth/store/auth.store";
+
+
 const CustomHeader = () => {
-
-
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const { authStatus, logout, isAdmin } = useAuthStore()
   const inputRef = useRef<HTMLInputElement>(null);
   const query = searchParams.get('query') || '';
 
@@ -26,8 +28,6 @@ const CustomHeader = () => {
   }
 
   const { gender } = useParams();
-
-  console.log({ gender })
 
   return <header className="sticky top-0 z-50 w-full border-b backdrop-blur bg-slate-50">
     <div className="container mx-auto px-4 lg:px-8">
@@ -74,18 +74,28 @@ const CustomHeader = () => {
             <Search className="h-5 w-5" />
           </Button>
 
-          <Link to={'/auth/login'}>
+          {authStatus === 'not-authenticated' ?
+            (<Link to={'/auth/login'}>
+              <Button
+                variant={'default'}
+                size={'sm'}
+                className="ml-2"
+              >
+                Login
+              </Button>
+            </Link>) :
             <Button
-              variant={'default'}
+              variant={'outline'}
               size={'sm'}
               className="ml-2"
-
+              onClick={logout}
             >
-              Login
+              Cerrar sesion
             </Button>
-          </Link>
 
-          <Link to={'/admin'}>
+          }
+
+          {isAdmin() && <Link to={'/admin'}>
             <Button
               variant='destructive'
               size='sm'
@@ -94,7 +104,7 @@ const CustomHeader = () => {
             >
               Admin
             </Button>
-          </Link>
+          </Link>}
 
         </div>
       </div>

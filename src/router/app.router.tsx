@@ -11,6 +11,7 @@ import { RegisterPage } from "../auth/pages/register/RegisterPage";
 import { DashboardPage } from "../admin/pages/dashboard/DashboardPage";
 import { AdminProductPage } from "../admin/pages/product/AdminProductPage";
 import { AdminProductsPage } from "../admin/pages/products/AdminProductsPage";
+import { AdminRoute, NotAuthenticatedRouter } from "@/components/routes/ProtectedRoutes";
 
 // carga peresosa
 // se debe hacer una exportacion por defecto de los componentes
@@ -18,7 +19,7 @@ const AuthLayout = lazy(() => import("../auth/layouts/AuthLayout"));
 const AdminLayout = lazy(() => import("../admin/layouts/AdminLayout"));
 
 export const appRouter = createBrowserRouter([
-    
+
     // Public routes
     {
         path: '/',
@@ -29,11 +30,11 @@ export const appRouter = createBrowserRouter([
                 element: <HomePage />
             },
             {
-                path:'product/:idSlug',
+                path: 'product/:idSlug',
                 element: <ProductPage />
             },
             {
-                path:'gender/:gender',
+                path: 'gender/:gender',
                 element: <GenderPage />
             }
         ]
@@ -41,19 +42,22 @@ export const appRouter = createBrowserRouter([
 
     // Auth routes
     {
-        path:'/auth',
-        element: <AuthLayout />,
+        path: '/auth',
+        element:
+            <NotAuthenticatedRouter>
+                <AuthLayout />
+            </NotAuthenticatedRouter>,
         children: [
             {
-                index:true,
-                element: <Navigate to={'/auth/login'} /> 
+                index: true,
+                element: <Navigate to={'/auth/login'} />
             },
             {
-                path:'login',
+                path: 'login',
                 element: <LoginPage />
             },
             {
-                path:'register',
+                path: 'register',
                 element: <RegisterPage />
             }
         ]
@@ -62,19 +66,22 @@ export const appRouter = createBrowserRouter([
 
     // Admin routes
     {
-        path:'/admin',
-        element: <AdminLayout />,
+        path: '/admin',
+        element:
+            <AdminRoute>
+                <AdminLayout />
+            </AdminRoute>,
         children: [
             {
-                index:true,
+                index: true,
                 element: <DashboardPage />
             },
             {
-                path:'products/:id',
+                path: 'products/:id',
                 element: <AdminProductPage />
             },
             {
-                path:'products',
+                path: 'products',
                 element: <AdminProductsPage />
             }
         ]
@@ -82,7 +89,7 @@ export const appRouter = createBrowserRouter([
 
     // rutas desconocidas
     {
-        path:'*',
+        path: '*',
         element: <Navigate to={'/'} />
     }
 ])
